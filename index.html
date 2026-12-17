@@ -85,8 +85,9 @@ img{display:block;max-width:100%}
 }
 .nav a i{font-style:normal;color:var(--amber);margin-right:6px;font-size:10px}
 .nav a:hover{border-color:var(--line-2);color:var(--paper)}
-.nav a.active{color:var(--ink);background:var(--amber);border-color:var(--amber)}
-.nav a.active i{color:var(--ink)}
+.nav a.active,.nav a[aria-current="location"]{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+.nav a.active i,.nav a[aria-current="location"] i{color:var(--ink)}
+@keyframes blink{50%{opacity:.2}}
 .hud-cta{
   flex:none;font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.08em;
   color:var(--ink);background:var(--amber);padding:8px 14px;display:inline-flex;align-items:center;gap:8px;
@@ -95,7 +96,16 @@ img{display:block;max-width:100%}
 }
 .hud-cta:hover{filter:brightness(1.08)}
 .hud-cta b{width:7px;height:7px;background:var(--ink);display:inline-block;animation:blink 2s steps(2) infinite}
-@keyframes blink{50%{opacity:.2}}
+.nav-wrap{display:flex;align-items:center;margin-left:auto}
+.menu-btn{
+  display:none;align-items:center;gap:8px;
+  font-family:var(--font-m);font-size:12px;letter-spacing:.08em;color:var(--paper);
+  background:transparent;border:1px solid var(--line-2);padding:7px 12px;cursor:pointer;
+  transition:border-color .2s,color .2s;anchor-name:--menu-btn;
+}
+.menu-btn:hover,.menu-btn:focus-visible{border-color:var(--amber);color:var(--amber)}
+.menu-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.nav{display:flex;gap:4px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:clamp(48px,7vh,88px) 0 clamp(40px,6vh,64px);overflow:hidden}
@@ -335,7 +345,7 @@ img{display:block;max-width:100%}
 .card.app:hover .thumb img{transform:none}
 .card.app .body{padding:22px 22px 20px}
 
-.prj-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.prj-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 
 .oss{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px 30px;border:1px solid var(--line-2);border-left:3px solid var(--teal);background:linear-gradient(90deg,rgba(98,223,200,.08),rgba(26,29,18,.6) 55%);padding:22px 26px}
 .oss .k{font-family:var(--font-m);font-size:11px;letter-spacing:.14em;color:var(--teal);display:block;margin-bottom:6px}
@@ -392,7 +402,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
 .foot-in a:hover{color:var(--amber)}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--amber);color:var(--ink);font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.06em;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300}
+.toast{position:fixed;left:50%;bottom:72px;transform:translate(-50%,16px);background:var(--amber);color:var(--ink);font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.06em;padding:10px 18px;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- responsive ---------- */
@@ -411,8 +421,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .prj-mini{grid-template-columns:repeat(2,1fr)}
   .method-grid{grid-template-columns:1fr}
   .contact-panel{grid-template-columns:1fr}
-  .nav{display:none}
+  .hud-in{gap:12px}
+  .nav-wrap{order:3;margin-left:0}
   .hud-cta{margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .nav{
+    display:none;flex-direction:column;gap:4px;
+    position:fixed;inset:auto;inset-block-start:72px;inset-block-start:anchor(--menu-btn bottom);inset-inline-end:var(--pad);
+    margin-block-start:8px;min-width:196px;padding:8px;
+    background:rgba(20,23,14,.98);border:1px solid var(--line-2);box-shadow:0 16px 40px rgba(0,0,0,.55);
+    color:var(--paper);z-index:200;
+  }
+  .nav:popover-open,.nav.is-open{display:flex}
+  .nav a{padding:10px 12px;font-size:13px}
 }
 @media (max-width:640px){
   .eyebrow{font-size:10.5px;letter-spacing:.08em;margin-bottom:20px;gap:8px}
@@ -428,6 +449,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .card.app .thumb{flex:none;border-right:0;border-bottom:1px solid var(--line)}
   .card.app .thumb img{height:auto;min-height:0}
   .prj-mini{grid-template-columns:1fr}
+  .c-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+  .c-row .k{grid-column:1 / -1;width:auto;font-size:10px}
+  .c-row .v{font-size:15px}
   .file dl{grid-template-columns:1fr}
   .file dt{border-right:0;border-bottom:0;padding-bottom:0}
   .file dd{padding-top:2px}
@@ -452,14 +476,20 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
       <span class="brand-mark">YZ</span>
       <span class="brand-txt"><span class="brand-name">杨镇蔚</span><span class="brand-sub">GAME DEVELOPER</span></span>
     </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#profile"><i>01</i>概览</a>
-      <a href="#skills"><i>02</i>技能</a>
-      <a href="#exp"><i>03</i>经历</a>
-      <a href="#projects"><i>04</i>项目</a>
-      <a href="#method"><i>05</i>方法</a>
-      <a href="#contact"><i>06</i>联系</a>
-    </nav>
+    <div class="nav-wrap">
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4H14M2 8H14M2 12H14"/></svg>
+        <span>MENU</span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="主导航">
+        <a href="#profile"><i>01</i>概览</a>
+        <a href="#skills"><i>02</i>技能</a>
+        <a href="#exp"><i>03</i>经历</a>
+        <a href="#projects"><i>04</i>项目</a>
+        <a href="#method"><i>05</i>方法</a>
+        <a href="#contact"><i>06</i>联系</a>
+      </nav>
+    </div>
     <a class="hud-cta" href="#contact"><b></b>开放机会</a>
   </div>
 </header>
@@ -471,14 +501,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
     <div>
       <p class="eyebrow">PORTFOLIO 2026 <em>//</em> CHENGDU <em>//</em> GAME DEV</p>
       <h1>把玩法，<br><span class="hl">稳稳落地</span>。</h1>
-      <p class="hero-lead">我是<strong>杨镇蔚</strong>，游戏开发工程师。近三年商业服务端经验（Python / C++ / ECS），做过 3D 生存建造大世界与已上线的 ARPG《绯梦契约》；离开职场后，在 AI 时代重新学习如何独自把一个想法做成完整作品。</p>
+      <p class="hero-lead">我是<strong>杨镇蔚</strong>，游戏开发工程师。近三年商业游戏服务端经验（Python / C++ / ECS），参与过 3D 生存建造大世界与已上线 ARPG《绯梦契约》；近年深耕独立开发与 AI 工程化工作流，专注把复杂玩法与工具链从构想到可运行稳步落地。</p>
       <div class="hero-cta">
         <a class="btn btn-amber" href="#projects">查看项目 <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener">下载简历 PDF <span class="arr">↓</span></a>
       </div>
       <p class="hero-facts">
         <span><b class="dot-g"></b>开放全职机会</span>
-        <span><b class="dot-a"></b>意向城市 · 成都 / 上海 / 广州</span>
+        <span><b class="dot-a"></b>期望城市 · 成都 / 上海 / 广州</span>
         <span><b class="dot-r"></b>近 3 年商业项目经验</span>
       </p>
     </div>
@@ -582,7 +612,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
           <g transform="translate(56,392)">
             <rect width="420" height="56"/>
             <text x="16" y="24">OUTPUT DOCK // 交付口</text>
-            <text class="zh" x="16" y="44">已准备好回归全职 · 点击联系 →</text>
+            <text class="zh" x="16" y="44">开放游戏开发全职机会 · 点击联系 →</text>
           </g>
         </a>
         <!-- T6 联系 -->
@@ -594,6 +624,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
               <rect x="0" y="4" width="32" height="24"/><path d="M0 4 L16 20 L32 4"/>
             </g>
             <text class="t1" x="14" y="100">联系</text>
+            <text class="en" x="106" y="100" text-anchor="end">CONTACT</text>
           </g>
         </a>
       </svg>
@@ -624,11 +655,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
     </header>
     <div class="profile-grid">
       <div data-reveal>
-        <p class="profile-lead">我是<strong>杨镇蔚</strong>，一名游戏开发工程师。在成都多益网络的近三年里，我用 Python 与 C++ 写服务端玩法——从 ECS 驱动的基地电力系统，到《绯梦契约》里的藏宝图与爬塔。2024 年离开职场后，我把时间投进了另一件事：<strong>在 AI 时代，一个人能把一个想法做到多远。</strong></p>
-        <p>玩过《戴森球计划》和《幸福工厂》各数百小时之后，我为自己做了一款《终末地》同人工厂游戏；为了让它更好，我搭了 3D 轨迹采样工具、所见即所得的剧情编辑器，也把模型选型、环境适配踩过的坑沉淀成了方法。我享受把复杂系统拆清楚、再稳稳落地的过程。</p>
+        <p class="profile-lead">在成都多益网络的近三年里，我以 Python 与 C++ 为主力做游戏服务端玩法开发——从大世界里由 ECS 驱动的基地电力与复杂技能，到《绯梦契约》的藏宝图算法优化、爬塔玩法与 Unity 跨端联调，习惯在<strong>系统解耦、性能开销与玩家体验</strong>之间找平衡。</p>
+        <p>作为《戴森球计划》《幸福工厂》等工厂基建品类的深度玩家，我在独立开发阶段动手做了一款《终末地》同人工厂游戏，并顺手搭起 3D 轨迹采样工具、所见即所得剧情编辑器等研发管线。相比空谈概念，我更在意把复杂系统拆清楚、用合适的工程手段稳步落地。</p>
         <blockquote class="quote">
-          「当 AI 做不好时，改善产出；<br>当 AI 做不了时，换一条路径破局。」
-          <small>WORKING PRINCIPLE</small>
+          「把复杂系统拆清楚，<br>用克制的工程设计把玩法稳稳落地。」
+          <small>ENGINEERING PRINCIPLE</small>
         </blockquote>
       </div>
       <aside class="file" data-reveal style="--d:.1s">
@@ -664,30 +695,30 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
       <div class="sec-titles"><p class="sec-en">LOADOUT</p><h2 class="sec-zh">技能模块</h2></div>
       <span class="sec-line"></span><span class="sec-code">SYS/LOADOUT</span>
     </header>
-    <p class="xp-note" data-reveal style="margin-top:-18px;margin-bottom:8px">四个模块，分别在商业项目与独立实践中上线过。</p>
+    <p class="xp-note" data-reveal style="margin-top:-18px;margin-bottom:8px">以下四个能力模块，均在商业项目交付或独立工程实践中实际落地。</p>
     <div class="skills">
       <div class="skill-mod" data-reveal>
         <h4>MOD-01 // SERVER</h4>
         <h3>服务端开发</h3>
-        <p>商业项目主力语言 Python，上层业务 + C++ 底层（Cython 桥接）的自研框架；MySQL 数据存储，基于 RUDP 的自定义协议与 DSL 代码生成工具。</p>
+        <p>商业项目以 Python 为主力，基于「Python 上层业务 + C++ 底层（Cython 桥接）」自研框架开发；熟悉 MySQL、RUDP 自定义协议、DSL 代码生成与服务端热更新。</p>
         <div class="tags"><span>Python</span><span>C++</span><span>Cython</span><span>MySQL</span><span>RUDP</span><span>协议 DSL</span><span>热更新</span></div>
       </div>
       <div class="skill-mod" data-reveal style="--d:.08s">
         <h4>MOD-02 // GAMEPLAY</h4>
         <h3>架构与玩法</h3>
-        <p>ECS 架构落地：组件与系统解耦复杂玩法；技能、属性、时间轮定时器等基础模块；图论与算法工程化（Floyd 预处理、生成器惰性计算）。</p>
+        <p>熟悉 ECS 架构在复杂玩法中的解耦落地；主导过技能、属性、时间轮定时器等基础模块，以及 Floyd 最短路预处理、生成器惰性计算等玩法性能优化。</p>
         <div class="tags"><span>ECS</span><span>技能系统</span><span>属性系统</span><span>时间轮</span><span>Floyd</span><span>算法优化</span></div>
       </div>
       <div class="skill-mod" data-reveal style="--d:.16s">
         <h4>MOD-03 // ENGINE</h4>
         <h3>引擎与跨端</h3>
-        <p>Unity（C# + Lua）做过客户端 UI 与表现层联调；UE5 + C++ 做解谜原型；C# / WPF / .NET 写 Windows 桌面工具。</p>
+        <p>具备跨端协作与多引擎实战经验：使用 Unity（C# + Lua）完成过客户端 UI 与表现层联调，用 UE5 + C++ 实现解谜原型，并用 C# / WPF 开发 Windows 桌面工具。</p>
         <div class="tags"><span>Unity</span><span>C# + Lua</span><span>UE5</span><span>C++</span><span>WPF</span><span>.NET</span><span>Git</span></div>
       </div>
       <div class="skill-mod" data-reveal style="--d:.24s">
         <h4>MOD-04 // AI-NATIVE</h4>
         <h3>AI 工程化</h3>
-        <p>近半年全流程 AI 协同独立开发：环境适配、多模型能力与成本评估选型、人机协同定制工具、世界书 + 角色卡内容管线。</p>
+        <p>覆盖独立项目全流程的 AI 协同实践：技术栈环境适配、多模型能力与成本评测选型、人机协同工具链开发，以及「世界书 + 角色卡」结构化内容管线。</p>
         <div class="tags"><span>Harness</span><span>Model Eval</span><span>HITL Tooling</span><span>WYSIWYG</span><span>World Info</span></div>
       </div>
     </div>
@@ -722,8 +753,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
             <span class="mod-tag">服务端基础模块 · 玩法系统</span>
           </header>
           <ul>
-            <li><strong>基地电力系统</strong>（入职后的首个正式开发任务）：基于 ECS 为发电 / 耗电设备实体挂载电力组件，由电力系统在主循环中统一驱动电量计算与状态广播；推动设备工作逻辑统一，消除电力波动时的启停状态不一致；将电力链路设备纳入大世界 LOD 保护，避免远距离简化导致的状态丢失。</li>
-            <li><strong>技能系统</strong>：传送门技能在开启时为玩家挂载轨迹录制组件并做平滑滤波，结束时把轨迹数据转移到传送门实体的组件，由传送门系统统一驱动路径传送——用 ECS 解耦了「逻辑归属谁」的难题；导弹阵用 Python 生成器（<em>yield</em>）按序惰性计算落点，降低瞬时内存占用。</li>
+            <li><strong>基地电力系统</strong>：基于 ECS 为发电 / 耗电设备实体挂载电力组件，由电力系统在主循环中统一驱动电量计算与状态广播；推动设备工作逻辑统一，消除电力波动时的启停状态不一致；将电力链路设备纳入大世界 LOD 保护，避免远距离简化导致的状态丢失。</li>
+            <li><strong>技能系统</strong>：传送门技能在开启时为玩家挂载轨迹录制组件并做平滑滤波，结束时把轨迹数据转移到传送门实体的组件，由传送门系统统一驱动路径传送——用 ECS 解耦了 OOP 下「传送逻辑归属玩家还是传送门」的耦合问题；导弹阵用 Python 生成器（<em>yield</em>）按序惰性计算落点，降低瞬时内存占用。</li>
             <li><strong>属性系统</strong>：实现基础值、固定加成、百分比加成的分层计算模型与属性同步逻辑。</li>
             <li><strong>定时器封装</strong>：基于底层时间轮，以面向对象方式重构业务层定时器调度接口，统一管理延时任务、技能冷却与周期事件。</li>
           </ul>
@@ -734,13 +765,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
           <header class="mod-h">
             <span class="mod-code">FAC-02</span>
             <h4>《绯梦契约》ARPG 手游</h4>
-            <span class="mod-tag">已上线 · 日活千人量级 · 核心玩法服务端 · 跨端联调</span>
+            <span class="mod-tag">已上线商业手游 · 核心玩法服务端 · 跨端联调</span>
           </header>
           <ul>
             <li><strong>藏宝图寻宝</strong>：每日随机生成无孤岛点位的藏宝图；用 <em>Floyd</em> 算法对全图做全源最短路预处理，把高频距离查询优化为 <em>O(1)</em> 查表。主动与策划沟通改为「同服当日全员共享同一张藏宝图」——大幅降低服务端计算与存储开销，也促成玩家在社区分享当日攻略。</li>
             <li><strong>爬塔玩法（类《杀戮尖塔》）</strong>：负责路线选择与差异化房间机制的服务端逻辑；在客户端排期紧张时，自学 Unity（C# + Lua）独立完成守塔玩法的客户端表现层（塔血条、任务文本、倒计时、特效遮罩开关）与前后端协议联调，跑通协议闭环。</li>
             <li><strong>闯关模式 &amp; 场景点火</strong>：通关条件判定、关卡推进与结算逻辑；实现点火交互及其引发的状态联动。</li>
-            <li><strong>弱网疑难排查</strong>：参与定位守塔模式下「弱网环境圆形范围触发器偶发失效」的极低概率问题，使用弱网模拟工具复现并推进防御性修复。</li>
+            <li><strong>弱网疑难排查</strong>：参与排查守塔模式下弱网环境圆形触发器偶发失效的线上问题，借助弱网模拟工具复现并推进防御性修复。</li>
           </ul>
           <div class="tags mod-foot"><span>Floyd · O(1)</span><span>活动玩法</span><span>Unity · C# / Lua</span><span>弱网排查</span></div>
         </article>
@@ -757,7 +788,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
           <h3>独立开发与开源贡献</h3>
           <span class="xp-role">AI 协同 · 全栈实践</span>
         </div>
-        <p class="xp-note">上一段连续多年的高强度项目交付之后，我选择了一段阶段性休整：首年处理家庭与个人事务，之后保持技术学习与独立开发——C++ 小游戏、UE5 解谜原型、Unity AVG 框架。近半年重点探索 AI 辅助开发工作流，落地了《终末地》同人工厂游戏、多个小工具与一个被上游合并的开源 PR。目前一切就绪，准备回归全职商业项目。</p>
+        <p class="xp-note">完成上一段商业项目交付后进入阶段性休整：首年处理家庭与个人事务，之后持续保持技术学习与独立开发，先后完成 C++ 小游戏、UE5 解谜原型与 Unity AVG 框架；近半年聚焦 AI 协同开发工作流，落地了《终末地》同人工厂项目、多款桌面工具及一项获上游合并的开源 PR。目前开放全职游戏开发机会。</p>
         <p class="xp-note" style="margin-top:10px"><a href="#projects" style="color:var(--amber);border-bottom:1px solid rgba(246,199,68,.4)">↓ 查看这段时间的项目与开源贡献</a></p>
       </div>
     </div>
@@ -782,7 +813,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
       <div class="body">
         <div class="prj-kicker"><span>PRJ-01</span><span class="st wip">进行中</span><span>2026 — NOW</span></div>
         <h3>《明日方舟：终末地》同人<br>工厂流水线 × AVG 剧情</h3>
-        <p class="desc">数百小时工厂基建品类玩家，因不满原作基建体验而发起的个人同人项目。从基建后端核心逻辑起步，逐步长成一个由「个人主导 + AI 协同」的完整工程。</p>
+        <p class="desc">基于《戴森球计划》《幸福工厂》等数百小时品类体验，围绕《终末地》世界观发起的个人同人二创项目，尝试将工厂自动化流水线与 AVG 剧情演出结合。从基建核心逻辑起步，逐步演进为一套「个人架构主导 + AI 协同实现」的完整工程。</p>
         <ul class="prj-list">
           <li><b>基建核心（个人主导）</b>：建筑基类与子类抽象、原料开采加工链路、传送带物流、仓库出入库与电网负载，90° 俯视角 N×N 网格。</li>
           <li><b>环境适配</b>：从 UE5 + UMG 迁移到对 AI 友好的 Web 技术栈，一晚完成迁移验证。</li>
@@ -800,7 +831,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
         <div class="body">
           <p class="kicker">PRJ-01B // 自研工具</p>
           <h3>所见即所得剧情编辑器</h3>
-          <p>在接近实机演出的环境里实时编辑剧本、调校台词与立绘参数；确立「人工写核心剧情 → AI 润色 → AI 填充支线」的创作流。</p>
+          <p>在接近实机演出的环境里实时编辑剧本、调校台词与立绘参数；跑通「人工写核心剧情 → AI 润色 → AI 填充支线」的内容创作流。</p>
           <div class="tags"><span>WYSIWYG</span><span>演出编排</span><span>AI 内容管线</span></div>
         </div>
       </article>
@@ -831,7 +862,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
         <div class="body">
           <p class="kicker">PRJ-04 // WINDOWS CURSOR</p>
           <h3>00Q 全刃式鼠标指针套装</h3>
-          <p>AI 图像生成 + 本地图像处理：覆盖 15 个系统指针位置，其中 11 个为动画；附尺寸、动画与点击热点的打包工具。</p>
+          <p>AI 图像生成 + 本地图像处理：覆盖 15 个系统指针位置，其中 11 个为动画；配套脚本自动处理尺寸缩放、帧动画合成与点击热点打包。</p>
           <div class="tags"><span>Windows Cursor</span><span>AI 图像生成</span><span>图像处理</span></div>
           <a class="go" href="https://github.com/lorinatsureborn/gundam-cursor-00Q-full-saber" target="_blank" rel="noopener">GITHUB ↗</a>
         </div>
@@ -843,7 +874,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
         <div class="body">
           <p class="kicker">PROTOTYPE</p>
           <h3>AVG Demo · Unity + C#</h3>
-          <p>使用 AI 编程之前，手写的简易 AVG 框架原型：剧情分支选择与存读档，核心功能已跑通。</p>
+          <p>独立手写的简易 AVG 框架原型，已跑通剧情分支选择与存读档等核心机制。</p>
           <div class="tags"><span>Unity</span><span>C#</span><span>框架手写</span></div>
         </div>
       </article>
@@ -853,14 +884,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
           <h3>C++ 小游戏练习</h3>
           <p>井字棋、2D 横版双人对战（角色选择、独立输入、攻击判定与投射物）、类《吸血鬼幸存者》小游戏、2D 横版动作《HollowKatana》。</p>
           <div class="tags"><span>C++</span><span>游戏循环</span><span>碰撞判定</span></div>
-        </div>
-      </article>
-      <article class="card plain" data-reveal style="--d:.18s">
-        <div class="body">
-          <p class="kicker">EDUCATION</p>
-          <h3>四川大学 · 电子信息工程</h3>
-          <p>本科，2016 — 2021。电子信息工程背景，为后来的服务端与引擎底层理解打下基础。</p>
-          <div class="tags"><span>本科</span><span>2016 — 2021</span></div>
         </div>
       </article>
     </div>
@@ -891,21 +914,21 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
         <div class="mth-top"><span class="mth-code">MOD-A</span><span class="mth-idx">A</span></div>
         <h3>Harness Engineering</h3>
         <h4>为 AI 提供正确的工作环境</h4>
-        <p>不硬逼 AI 在未适配的生态里蛮干，而是主动提供结构清晰、反馈顺畅的工作环境，释放模型上限。</p>
+        <p>不强求 AI 在交互成本高、生态未适配的工具链里硬扛，而是主动搭建结构清晰、反馈顺畅的工作环境，放大模型产出上限。</p>
         <p class="case"><b>CASE ▸ UE5 → Web</b>制定 90° 俯视角、N×N 网格与美术规范，把同人项目迁到 Web 技术栈，一晚跑通迁移。</p>
       </article>
       <article class="mth" data-reveal style="--d:.1s">
         <div class="mth-top"><span class="mth-code">MOD-B</span><span class="mth-idx">B</span></div>
         <h3>Model Eval &amp; Switching</h3>
         <h4>持续摸清模型的能力与成本边界</h4>
-        <p>用项目真题建立评测标尺，持续跟踪前沿模型的能力与成本；问题应在框架内优化、按性价比换模，还是等待代际突破。</p>
+        <p>用项目实际需求作为评测基准，持续跟踪前沿模型的能力与成本边界，据此判断问题是该在框架内优化、按性价比切换模型，还是等待代际升级。</p>
         <p class="case"><b>CASE ▸ 2D 视觉 → 3D 复原</b>Flash 级模型偏重 2D 视觉，3D 空间复原任务切到旗舰模型，成功复原静态 3D 结构。</p>
       </article>
       <article class="mth" data-reveal style="--d:.2s">
         <div class="mth-top"><span class="mth-code">MOD-C</span><span class="mth-idx">C</span></div>
         <h3>Human-in-the-Loop</h3>
         <h4>AI 盲区处，用工具接上人的优势</h4>
-        <p>撞上当前代际 AI 的共同盲区时，不陷入调 Prompt 的内耗——用自研工具把人的空间直觉、审美判断接进流程。</p>
+        <p>面对当前模型普遍存在的能力盲区，不陷入反复调 Prompt 的内耗，而是通过自研工具把人的空间直觉与审美判断接入工作流。</p>
         <p class="case"><b>CASE ▸ 3D 轨迹采样工具</b>人手动对齐模型并在运动曲线（抽卡动画的扳机下拉）上采样关键点，AI 反推轨迹参数，大幅改善动画复刻精度。</p>
       </article>
     </div>
@@ -918,8 +941,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
     <div class="contact-panel" data-reveal>
       <div>
         <p class="sec-en">CONTACT // 06</p>
-        <h2>重新上线，<br>随时可以<span>开始</span>。</h2>
-        <p>如果你在找一位既能写稳服务端玩法、又能在 AI 时代快速独立交付的开发者，欢迎聊聊。期望城市：成都 / 上海 / 广州，均可到岗；简历与作品细节都可以随时发送。</p>
+        <h2>保持在线，<br>欢迎<span>随时聊聊</span>。</h2>
+        <p>如果你在寻找一位既能写稳商业服务端玩法，又能用 AI 工具链高效推进交付的开发者，欢迎联系。期望城市：成都 / 上海 / 广州，简历与更多项目细节均可进一步沟通。</p>
       </div>
       <div class="c-rows">
         <div class="c-row primary">
@@ -990,6 +1013,29 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
       });
     }, {rootMargin:'-40% 0px -55% 0px'});
     secs.forEach(function(s){ spy.observe(s); });
+  }
+
+  // mobile menu toggle
+  var menuBtn = document.getElementById('menuBtn');
+  var siteNav = document.getElementById('siteNav');
+  if (menuBtn && siteNav) {
+    function setMenu(open) {
+      siteNav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      setMenu(!siteNav.classList.contains('is-open'));
+    });
+    siteNav.addEventListener('click', function(e){
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('click', function(e){
+      if (siteNav.classList.contains('is-open') && !siteNav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && siteNav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+    });
   }
 
   // copy buttons
